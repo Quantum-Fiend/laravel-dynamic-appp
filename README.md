@@ -1,61 +1,103 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Online Education Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Overview
+A comprehensive Online Education & E-Learning Platform built with **Laravel 12**. This application provides a robust environment for students to browse courses, view instructor profiles, and sign up for online learning. It features a modern, responsive frontend and a powerful backend framework.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
+- **Course Management:** Browse a catalogue of available courses with detailed descriptions.
+- **Instructor Profiles:** Meet the skilled instructors behind the courses.
+- **Student Testimonials:** Read reviews from happy students.
+- **User Registration:** Easy sign-up process for new students.
+- **Responsive Design:** Optimized for all devices (Desktop, Tablet, Mobile).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technology Stack
+- **Backend:** Laravel 12 (PHP 8.2+)
+- **Frontend:** Blade Templates, TailwindCSS, Bootstrap 4 (Legacy components)
+- **Database:** MySQL 8.0
+- **Containerization:** Docker & Docker Compose
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Getting Started
 
-## Learning Laravel
+### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop) installed on your machine.
+- **OR** PHP 8.2+, Composer, and MySQL installed locally (for non-Docker setup).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Installation (Recommended: Docker)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd laravel-dynamic-appp
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Setup Environment**
+   Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
 
-## Laravel Sponsors
+3. **Start Containers**
+   Build and start the application containers:
+   ```bash
+   docker-compose up -d --build
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. **Install Dependencies & Setup**
+   Run the following commands inside the container to install dependencies and set up the database:
+   ```bash
+   # Install PHP dependencies
+   docker-compose exec app composer install
 
-### Premium Partners
+   # Generate Application Key
+   docker-compose exec app php artisan key:generate
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   # Run Database Migrations
+   docker-compose exec app php artisan migrate
+
+   # Install Frontend Dependencies & Build
+   docker-compose exec app npm install
+   docker-compose exec app npm run build
+   ```
+
+5. **Access the Application**
+   Open your browser and navigate to:
+   [http://localhost:8000](http://localhost:8000)
+
+---
+
+### Manual Installation (Without Docker)
+
+1. **Install Dependencies**
+   ```bash
+   composer install
+   npm install
+   ```
+
+2. **Environment Setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *Note: Configure your database settings in the `.env` file.*
+
+3. **Database Migration**
+   ```bash
+   php artisan migrate
+   ```
+
+4. **Serve Application**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   Access at [http://localhost:8000](http://localhost:8000).
 
 ## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Contributions are welcome! Please fork the repository and submit a pull request.
 
 ## License
-
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
